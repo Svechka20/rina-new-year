@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым годом, Рин! ✨</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем шрифты Google Fonts с кириллицей: Marck Script и Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Marck Script"', 'cursive'],
+                        body: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f8',
+                            100: '#ffe4ee',
+                            200: '#ffc8dd',
+                            300: '#ffa3c5',
+                            400: '#f576a8',
+                            500: '#dc5189',
+                            600: '#b8376c',
+                        },
+                        gold: {
+                            100: '#fff6da',
+                            200: '#ffe7a8',
+                            300: '#ffd166',
+                            400: '#e9b44c',
+                        },
+                        lavender: {
+                            100: '#f1eaff',
+                            200: '#e0d2ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили: новогодний пастельный градиент */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #fff8f2 0%, #ffe8f0 32%, #efe6ff 68%, #fff1df 100%);
+            background-attachment: fixed;
+            color: #5b2c46;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Эффект матового стекла */
+        .glass-card {
+            background: rgba(255, 252, 250, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 14px 36px rgba(184, 55, 108, 0.10),
+                0 0 24px rgba(255, 215, 128, 0.18),
+                inset 0 0 20px rgba(255, 255, 255, 0.75);
+        }
+
+        /* Новогодняя гирлянда сверху */
+        .garland-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            pointer-events: none;
+            z-index: 40;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            overflow: hidden;
+            padding: 0 4px;
+        }
+
+        .garland-wire {
+            position: absolute;
+            top: -12px;
+            left: -2%;
+            width: 104%;
+            height: 28px;
+            border-bottom: 2px solid rgba(168, 126, 138, 0.45);
+            border-radius: 50%;
+        }
+
+        .bulb {
+            position: relative;
+            top: 10px;
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 55% 55%;
+            animation: twinkle 2.4s ease-in-out infinite alternate;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2.5px;
+            width: 5px;
+            height: 4px;
+            background: #9e7b84;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .bulb.warm {
+            background: #ffe08a;
+            box-shadow: 0 0 10px 3px rgba(255, 209, 102, 0.75);
+            animation-duration: 2.2s;
+        }
+
+        .bulb.pink {
+            background: #ff9ec4;
+            box-shadow: 0 0 10px 3px rgba(255, 133, 179, 0.7);
+            animation-duration: 2.9s;
+            animation-delay: 0.6s;
+        }
+
+        .bulb.silver {
+            background: #f5f2ff;
+            box-shadow: 0 0 10px 3px rgba(224, 210, 255, 0.85);
+            animation-duration: 2.5s;
+            animation-delay: 1.1s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.55; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.06); }
+        }
+
+        /* Фоновые снежинки и искорки */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            12% { opacity: var(--max-opacity, 0.75); }
+            88% { opacity: var(--max-opacity, 0.75); }
+            100% {
+                transform: translateY(110vh) translateX(var(--sway, 35px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .snow-item {
+            position: absolute;
+            top: -40px;
+            animation: snowfall linear infinite;
+            user-select: none;
+        }
+
+        /* Тряска кнопки при неверном ответе */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px) rotate(-1deg); }
+            40%, 80% { transform: translateX(7px) rotate(1deg); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Плавное появление блоков */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Мягкое розово-золотое свечение */
+        .festive-glow {
+            box-shadow:
+                0 0 0 5px rgba(255, 255, 255, 0.95),
+                0 0 0 8px rgba(255, 215, 128, 0.5),
+                0 18px 38px rgba(184, 55, 108, 0.2),
+                0 0 30px rgba(255, 182, 213, 0.35);
+        }
+
+        /* Салют из сердечек, искорок и снежинок */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            font-size: 22px;
+            animation: burstOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1.25)) rotate(var(--rot, 120deg));
+                opacity: 0;
+            }
+        }
+
+        /* Раскрытие письма */
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            opacity: 0;
+        }
+        .letter-content.open {
+            max-height: 1600px;
+            opacity: 1;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Лёгкое покачивание половинок по умолчанию */
+        @keyframes floatLeft {
+            0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+            50% { transform: translateY(-5px) rotate(0.4deg); }
+        }
+        @keyframes floatRight {
+            0%, 100% { transform: translateY(0px) rotate(1.2deg); }
+            50% { transform: translateY(-5px) rotate(-0.4deg); }
+        }
+
+        /* ============================
+           ПАРНЫЕ АВАТАРКИ (РОДНОЙ CSS-РАЗРЕЗ 50% / 50%)
+           Без белых полос и зазоров: обе половинки берут
+           одно цельное изображение 1000529635.jpg
+           ============================ */
+        .avatars-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            transition: gap 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.75s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .avatars-stage { gap: 40px; }
+        }
+
+        .avatars-stage.joined {
+            gap: 0px;
+            filter: drop-shadow(0 0 22px rgba(245, 118, 168, 0.45)) drop-shadow(0 0 18px rgba(255, 209, 102, 0.5));
+        }
+
+        .avatar-column {
+            width: 44%;
+            max-width: 185px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-split-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 25px rgba(184, 55, 108, 0.16);
+            transition: border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.75s ease;
+            background-color: #ffe8f0;
+        }
+
+        .avatar-left .avatar-split-frame {
+            border-radius: 22px;
+            animation: floatLeft 3.4s ease-in-out infinite;
+        }
+
+        .avatar-right .avatar-split-frame {
+            border-radius: 22px;
+            animation: floatRight 3.4s ease-in-out infinite;
+        }
+
+        .avatars-stage.joined .avatar-left .avatar-split-frame,
+        .avatars-stage.joined .avatar-right .avatar-split-frame {
+            animation: none;
+            transform: translateY(0) rotate(0deg);
+            border-color: rgba(255, 182, 213, 0.95);
+        }
+
+        .avatars-stage.joined .avatar-left .avatar-split-frame {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right-width: 0;
+        }
+
+        .avatars-stage.joined .avatar-right .avatar-split-frame {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left-width: 0;
+        }
+
+        /* Цельное изображение внутри каждого контейнера шириной 200%,
+           сдвинутое ровно на 0% (левая половина) и -100% (правая половина) */
+        .avatar-full-img {
+            position: absolute;
+            top: 0;
+            width: 200%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .avatar-left .avatar-full-img {
+            left: 0%;
+        }
+
+        .avatar-right .avatar-full-img {
+            left: -100%;
+        }
+
+        .avatars-center-heart {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 20;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 4px 10px rgba(220, 81, 137, 0.45));
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .avatars-stage.joined .avatars-center-heart {
+            transform: translate(-50%, -50%) scale(1.3) translateY(-10px);
+        }
+
+        /* Векторная SVG-анимация «Наша история ❤️» */
+        .story-container {
+            width: 100%;
+            max-width: 640px;
+            aspect-ratio: 16 / 9;
+            margin: 0 auto;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 14px 30px rgba(184, 55, 108, 0.14),
+                0 0 22px rgba(255, 215, 128, 0.25);
+        }
+
+        #story-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @keyframes svgSnow {
+            0% { transform: translateY(-10px); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(370px); opacity: 0; }
+        }
+        .svg-flake {
+            animation: svgSnow linear infinite;
+        }
+
+        @keyframes treeLight {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+        .tree-light {
+            animation: treeLight 1.8s ease-in-out infinite;
+        }
+
+        .pivot-top {
+            transform-box: fill-box;
+            transform-origin: 50% 6%;
+        }
+
+        #boy-character, #girl-character {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 pt-14 sm:pt-16">
+
+    <!-- Мерцающая новогодняя гирлянда сверху -->
+    <div id="garland" class="garland-wrap" aria-hidden="true">
+        <div class="garland-wire"></div>
+    </div>
+
+    <!-- Фоновый слой со снежинками и искорками -->
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- ======================= -->
+    <!-- 1. СТАРТОВЫЙ ЭКРАН (ВИКТОРИНА) -->
+    <!-- ======================= -->
+    <section id="quiz-screen" class="relative z-10 w-full max-w-md my-auto transition-all duration-700">
+        <div class="glass-card rounded-3xl p-7 sm:p-9 text-center">
+            <div class="text-5xl mb-3 animate-soft-pulse">❄️✨</div>
+            <h1 class="font-script text-3xl sm:text-4xl text-blush-600 mb-2 leading-snug">
+                С наступающим Новым годом, Рин!
+            </h1>
+            <p class="text-sm sm:text-base text-pink-800/80 mb-5 font-semibold">
+                Но сначала маленький вопрос...
+            </p>
+            <div class="mb-6 py-2.5 px-4 rounded-2xl bg-gold-100/80 border border-gold-200/80">
+                <p class="font-bold text-blush-600 text-base sm:text-lg">
+                    Где мы познакомились?
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-3.5">
+                <button
+                    type="button"
+                    onclick="handleWrongAnswer(this)"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-white/85 hover:bg-blush-100 text-pink-950 font-bold border border-blush-200 shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 text-sm sm:text-base"
+                >
+                    В школе
+                </button>
+
+                <button
+                    type="button"
+                    onclick="handleCorrectAnswer(event)"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-white/85 hover:bg-gold-100 text-pink-950 font-bold border border-blush-200 shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 text-sm sm:text-base"
+                >
+                    В комментариях «Ищу тебя»
+                </button>
+
+                <button
+                    type="button"
+                    onclick="handleWrongAnswer(this)"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-white/85 hover:bg-blush-100 text-pink-950 font-bold border border-blush-200 shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 text-sm sm:text-base"
+                >
+                    На дайвинчике
+                </button>
+            </div>
+
+            <div id="quiz-feedback" class="mt-5 min-h-[26px] text-xs sm:text-sm font-bold text-blush-600 transition-opacity duration-300 opacity-0">
+                Неа, попробуй ещё раз, я верю в тебя!
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= -->
+    <!-- 2. ОСНОВНАЯ СТРАНИЦА    -->
+    <!-- ======================= -->
+    <main id="main-content" class="hidden relative z-10 w-full max-w-2xl flex-col gap-7 sm:gap-9 py-6">
+
+        <!-- Hero-блок -->
+        <header class="text-center fade-in-up px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 border border-gold-200/80 text-blush-600 text-xs sm:text-sm font-bold shadow-sm mb-4">
+                <span>🎄</span> Зимний сюрприз • 2026–2027 <span>❄️</span>
+            </div>
+            <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-blush-600 drop-shadow-sm leading-tight">
+                С Новым годом, моя Рин! ✨
+            </h1>
+            <p class="mt-3 text-base sm:text-lg font-bold text-pink-800/85">
+                Я очень сильно люблю тебя, Рин &lt;3 — твой Никита
+            </p>
+        </header>
+
+        <!-- Блок с гифкой -->
+        <section class="flex justify-center fade-in-up" style="animation-delay: 0.08s;">
+            <div class="p-2.5 sm:p-3 rounded-3xl bg-white/80 festive-glow max-w-[260px] sm:max-w-[300px] w-full text-center">
+                <img
+                    id="media-gif"
+                    src="1000529612.gif"
+                    alt="Милая гифка"
+                    class="w-full h-auto rounded-2xl block"
+                    onerror="this.src='https://placehold.co/300x300/ffe4ee/b8376c?text=I+love+you+%3C3'"
+                >
+            </div>
+        </section>
+
+        <!-- Живые таймеры отношений -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 text-center fade-in-up" style="animation-delay: 0.14s;">
+            <h2 class="font-script text-3xl sm:text-4xl text-blush-600 mb-6">
+                Наше время вместе ✨
+            </h2>
+
+            <!-- Мы знакомы уже -->
+            <div class="mb-7">
+                <p class="text-xs sm:text-sm font-bold text-pink-800/80 mb-3 uppercase tracking-wider">
+                    Мы знакомы уже: <span class="text-blush-500">(с 21.09.2025)</span>
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-lavender-100/80 rounded-2xl p-3 border border-white shadow-sm">
+                        <div id="meet-days" class="text-2xl sm:text-3xl font-extrabold text-blush-600">0</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">дней</div>
+                    </div>
+                    <div class="bg-lavender-100/80 rounded-2xl p-3 border border-white shadow-sm">
+                        <div id="meet-hours" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">часов</div>
+                    </div>
+                    <div class="bg-lavender-100/80 rounded-2xl p-3 border border-white shadow-sm">
+                        <div id="meet-minutes" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">минут</div>
+                    </div>
+                    <div class="bg-lavender-100/80 rounded-2xl p-3 border border-white shadow-sm">
+                        <div id="meet-seconds" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мы вместе уже -->
+            <div>
+                <p class="text-xs sm:text-sm font-bold text-pink-800/80 mb-3 uppercase tracking-wider">
+                    Мы вместе уже: <span class="text-blush-500">(с 20.10.2025)</span>
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-gold-100/80 rounded-2xl p-3 border border-gold-200/80 shadow-sm">
+                        <div id="rel-days" class="text-2xl sm:text-3xl font-extrabold text-blush-600">0</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">дней</div>
+                    </div>
+                    <div class="bg-gold-100/80 rounded-2xl p-3 border border-gold-200/80 shadow-sm">
+                        <div id="rel-hours" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">часов</div>
+                    </div>
+                    <div class="bg-gold-100/80 rounded-2xl p-3 border border-gold-200/80 shadow-sm">
+                        <div id="rel-minutes" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">минут</div>
+                    </div>
+                    <div class="bg-gold-100/80 rounded-2xl p-3 border border-gold-200/80 shadow-sm">
+                        <div id="rel-seconds" class="text-2xl sm:text-3xl font-extrabold text-blush-600">00</div>
+                        <div class="text-xs font-bold text-pink-800/75 mt-0.5">секунд</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок с совместным фото (оригинальные пропорции без изменений) -->
+        <section class="fade-in-up flex flex-col items-center" style="animation-delay: 0.2s;">
+            <div class="relative p-3 sm:p-4 bg-white/92 rounded-[28px] festive-glow max-w-sm sm:max-w-md w-full transform rotate-[-1deg] hover:rotate-0 transition-transform duration-500">
+                <div class="absolute -top-3 -left-3 text-2xl sm:text-3xl drop-shadow-sm select-none">❄️</div>
+                <div class="absolute -top-3 -right-3 text-2xl sm:text-3xl drop-shadow-sm select-none">🌟</div>
+
+                <div class="w-full rounded-2xl overflow-hidden bg-blush-50">
+                    <img
+                        id="media-couple-photo"
+                        src="1000528148.jpg"
+                        alt="Никита и Рина"
+                        class="w-full h-auto block object-contain"
+                        onerror="this.src='https://placehold.co/400x500/ffe4ee/b8376c?text=Никита+и+Рина'"
+                    >
+                </div>
+
+                <div class="pt-4 pb-1 text-center">
+                    <p class="font-script text-3xl text-blush-600">
+                        Самые тёплые зимние моменты — с тобой ✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивный блок: Наши парные аватарки (идеальный CSS-разрез 50% / 50%) -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 text-center fade-in-up" style="animation-delay: 0.26s;">
+            <h2 class="font-script text-3xl sm:text-4xl text-blush-600 mb-2">
+                Наши парные аватарки 🍔❤️
+            </h2>
+            <p class="text-xs sm:text-sm text-pink-800/80 mb-6 font-semibold">
+                Нажми на аватарки или кнопку ниже, чтобы соединить нас ровно в одну картинку
+            </p>
+
+            <div
+                id="avatars-stage"
+                class="avatars-stage select-none mx-auto max-w-md py-2"
+                onclick="toggleAvatarsJoin()"
+                role="button"
+                tabindex="0"
+                aria-label="Соединить или разъединить парные аватарки"
+            >
+                <div class="avatars-center-heart animate-soft-pulse">❤️</div>
+
+                <div class="avatar-column avatar-left">
+                    <div class="avatar-split-frame">
+                        <img
+                            class="avatar-full-img media-split-avatar"
+                            src="1000529635.jpg"
+                            alt="Никита — левая половина парной аватарки"
+                            onerror="this.src='https://placehold.co/600x300/ffe4ee/b8376c?text=Никита'"
+                        >
+                    </div>
+                    <span class="mt-2.5 font-script text-2xl sm:text-3xl text-blush-600">Никита</span>
+                </div>
+
+                <div class="avatar-column avatar-right">
+                    <div class="avatar-split-frame">
+                        <img
+                            class="avatar-full-img media-split-avatar"
+                            src="1000529635.jpg"
+                            alt="Рина — правая половина парной аватарки"
+                            onerror="this.src='https://placehold.co/600x300/ffe4ee/b8376c?text=Рина'"
+                        >
+                    </div>
+                    <span class="mt-2.5 font-script text-2xl sm:text-3xl text-blush-600">Рина</span>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button
+                    id="join-avatars-btn"
+                    type="button"
+                    onclick="toggleAvatarsJoin()"
+                    class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-blush-400 via-blush-500 to-gold-400 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-xl hover:brightness-105 transition-all duration-300 active:scale-95"
+                >
+                    <span id="join-avatars-text">Соединить нас ❤️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Интерактивное новогоднее письмо-открытка -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 fade-in-up" style="animation-delay: 0.32s;">
+            <div class="text-center">
+                <button
+                    id="toggle-letter-btn"
+                    type="button"
+                    onclick="toggleLetter()"
+                    class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-400 via-blush-500 to-gold-400 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:brightness-105 transition-all duration-300 active:scale-95"
+                >
+                    <span class="text-xl group-hover:scale-110 transition-transform">✉️</span>
+                    <span id="letter-btn-text">Открыть новогоднее письмо</span>
+                </button>
+            </div>
+
+            <div id="letter-content" class="letter-content">
+                <div class="mt-6 p-5 sm:p-7 rounded-2xl bg-white/90 border border-gold-200/80 shadow-inner text-pink-950 leading-relaxed space-y-4 text-sm sm:text-base">
+                    <!-- ЗДЕСЬ МОЖНО ИЗМЕНИТЬ ТЕКСТ ПИСЬМА -->
+                    <p class="font-script text-3xl text-blush-600">
+                        Моя дорогая Рина,
+                    </p>
+                    <p>
+                        С наступающим Новым годом! Пусть за окном падает мягкий снег, мерцают огоньки гирлянд, а на душе будет так же тепло и уютно, как мне рядом с тобой.
+                    </p>
+                    <p>
+                        Даже не верится, что обычный комментарий в «Ищу тебя» подарил мне такого светлого, доброго и невероятного человека. Спасибо тебе за каждый наш день, за смех, поддержку и за то, что ты делаешь эту зиму самой особенной в моей жизни.
+                    </p>
+                    <p>
+                        Пусть новый год принесёт нам ещё больше тёплых встреч, общих фотографий, путешествий и исполнившихся желаний. Я всегда рядом с тобой.
+                    </p>
+                    <p class="font-script text-3xl sm:text-4xl text-blush-600 pt-2">
+                        Я очень сильно люблю тебя, Рин &lt;3
+                    </p>
+                    <!-- КОНЕЦ ТЕКСТА ПИСЬМА -->
+
+                    <div class="pt-1 text-right">
+                        <p class="font-script text-2xl sm:text-3xl text-blush-500">
+                            Твой Никита ❄️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Наша история ❤️» с плавной векторной SVG-анимацией -->
+        <section class="glass-card rounded-3xl p-5 sm:p-8 text-center fade-in-up" style="animation-delay: 0.38s;">
+            <h2 class="font-script text-3xl sm:text-4xl text-blush-600 mb-2">
+                Наша история ❤️
+            </h2>
+            <p class="text-xs sm:text-sm text-pink-800/80 mb-5 font-semibold">
+                Нажми на кнопку — зимний вечер, встреча, объятия и поцелуй
+            </p>
+
+            <div class="story-container">
+                <svg id="story-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4a3a6e" />
+                            <stop offset="48%" stop-color="#9e6d9e" />
+                            <stop offset="82%" stop-color="#f2a6c4" />
+                            <stop offset="100%" stop-color="#ffe4d6" />
+                        </linearGradient>
+                        <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fff8fc" />
+                            <stop offset="100%" stop-color="#f0e2f2" />
+                        </linearGradient>
+                        <radialGradient id="meetGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffe7a8" stop-opacity="0.85" />
+                            <stop offset="55%" stop-color="#ffb3d1" stop-opacity="0.38" />
+                            <stop offset="100%" stop-color="#ffb3d1" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <rect width="640" height="360" fill="url(#skyGrad)" />
+
+                    <!-- Луна и звёзды -->
+                    <circle cx="535" cy="68" r="24" fill="#fff6da" opacity="0.92" />
+                    <circle cx="535" cy="68" r="34" fill="#ffe7a8" opacity="0.22" />
+                    <circle cx="110" cy="52" r="2" fill="#fff" opacity="0.85" />
+                    <circle cx="215" cy="36" r="1.8" fill="#ffe7a8" opacity="0.9" />
+                    <circle cx="330" cy="58" r="2.2" fill="#fff" opacity="0.8" />
+                    <circle cx="430" cy="40" r="1.6" fill="#ffe7a8" opacity="0.9" />
+                    <circle cx="62" cy="108" r="1.5" fill="#fff" opacity="0.7" />
+                    <circle cx="590" cy="112" r="1.8" fill="#fff" opacity="0.75" />
+
+                    <!-- Дальние холмы -->
+                    <path d="M0 250 Q160 205 320 245 T640 235 L640 360 L0 360 Z" fill="#e6d3eb" opacity="0.65" />
+
+                    <!-- Ёлки по краям -->
+                    <g>
+                        <polygon points="58,150 22,250 94,250" fill="#3a5169" />
+                        <polygon points="58,125 28,210 88,210" fill="#46607a" />
+                        <polygon points="58,108 38,168 78,168" fill="#526f8c" />
+                        <circle class="tree-light" cx="46" cy="195" r="3.2" fill="#ffd166" />
+                        <circle class="tree-light" cx="68" cy="175" r="2.8" fill="#ff9ec4" style="animation-delay:0.5s" />
+                        <circle class="tree-light" cx="55" cy="232" r="3.4" fill="#fff6da" style="animation-delay:0.9s" />
+                        <circle class="tree-light" cx="38" cy="238" r="2.6" fill="#ff9ec4" style="animation-delay:1.2s" />
+
+                        <polygon points="582,150 546,250 618,250" fill="#3a5169" />
+                        <polygon points="582,125 552,210 612,210" fill="#46607a" />
+                        <polygon points="582,108 562,168 602,168" fill="#526f8c" />
+                        <circle class="tree-light" cx="572" cy="188" r="3.2" fill="#ffd166" style="animation-delay:0.4s" />
+                        <circle class="tree-light" cx="596" cy="212" r="2.8" fill="#ff9ec4" style="animation-delay:0.8s" />
+                        <circle class="tree-light" cx="566" cy="236" r="3.2" fill="#fff6da" style="animation-delay:1.1s" />
+                        <circle class="tree-light" cx="590" cy="160" r="2.6" fill="#ffd166" style="animation-delay:0.2s" />
+                    </g>
+
+                    <!-- Снежная поляна -->
+                    <path d="M0 268 Q320 248 640 268 L640 360 L0 360 Z" fill="url(#snowGround)" />
+
+                    <!-- Сияние встречи -->
+                    <circle id="meet-glow" cx="320" cy="215" r="105" fill="url(#meetGlow)" opacity="0" />
+
+                    <!-- Облачка снега при беге -->
+                    <g id="dust-left" opacity="0">
+                        <circle cx="0" cy="0" r="7" fill="#ffffff" opacity="0.85" />
+                        <circle cx="-10" cy="4" r="5" fill="#ffffff" opacity="0.65" />
+                    </g>
+                    <g id="dust-right" opacity="0">
+                        <circle cx="0" cy="0" r="7" fill="#ffffff" opacity="0.85" />
+                        <circle cx="10" cy="4" r="5" fill="#ffffff" opacity="0.65" />
+                    </g>
+
+                    <!-- НИКИТА (слева) -->
+                    <g id="boy-character" transform="translate(120, 272)">
+                        <ellipse cx="0" cy="4" rx="22" ry="5" fill="#b79ec4" opacity="0.38" />
+                        <g id="boy-leg-back" class="pivot-top">
+                            <rect x="-6" y="-42" width="11" height="40" rx="5.5" fill="#23252d" />
+                            <ellipse cx="1" cy="0" rx="8" ry="4" fill="#18191f" />
+                        </g>
+                        <g id="boy-leg-front" class="pivot-top">
+                            <rect x="-5" y="-42" width="11" height="40" rx="5.5" fill="#2e313b" />
+                            <ellipse cx="2" cy="0" rx="8" ry="4" fill="#1d1e25" />
+                        </g>
+                        <g id="boy-torso">
+                            <rect x="-16" y="-88" width="32" height="50" rx="10" fill="#ffffff" stroke="#e4d8e0" stroke-width="1.2" />
+                            <polygon points="-8,-88 0,-80 8,-88" fill="#f3ecf0" />
+                            <polygon points="-2.5,-84 2.5,-84 4,-76 0,-48 -4,-76" fill="#1d1f26" />
+                            <g id="boy-arm" class="pivot-top">
+                                <rect x="-4" y="-82" width="10" height="36" rx="5" fill="#ffffff" stroke="#e4d8e0" stroke-width="1" />
+                                <circle cx="1" cy="-45" r="4.5" fill="#fce1d3" />
+                            </g>
+                            <g id="boy-head" transform="translate(0, -108)">
+                                <circle cx="0" cy="0" r="21" fill="#fce1d3" />
+                                <ellipse cx="9" cy="5" rx="4.2" ry="2.4" fill="#ff9eb8" opacity="0.65" />
+                                <circle cx="9" cy="-1" r="2.4" fill="#2b2126" />
+                                <path d="M6 8 Q10 11 14 7.5" stroke="#b9647f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                                <path d="M-23 14 Q-26 -16 -3 -24 Q20 -25 22 0 Q13 -11 3 -9 Q-8 -7 -10 8 Q-12 18 -23 14 Z" fill="#282024" />
+                                <path d="M-22 -2 Q-24 18 -14 25 L-9 10 Z" fill="#282024" />
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- РИНА (справа) -->
+                    <g id="girl-character" transform="translate(520, 274)">
+                        <ellipse cx="0" cy="4" rx="20" ry="5" fill="#b79ec4" opacity="0.38" />
+                        <g id="girl-leg-back" class="pivot-top">
+                            <rect x="-5" y="-39" width="10" height="37" rx="5" fill="#2d2d37" />
+                            <ellipse cx="-1" cy="0" rx="7.5" ry="3.8" fill="#1e1f26" />
+                        </g>
+                        <g id="girl-leg-front" class="pivot-top">
+                            <rect x="-4" y="-39" width="10" height="37" rx="5" fill="#3a3b47" />
+                            <ellipse cx="-2" cy="0" rx="7.5" ry="3.8" fill="#23242c" />
+                        </g>
+                        <g id="girl-torso">
+                            <path d="M-16 -108 Q-20 -78 -14 -60 Q0 -56 16 -60 Q22 -78 18 -108 Z" fill="#ecd08c" />
+                            <rect x="-14.5" y="-84" width="29" height="47" rx="10" fill="#fffaf7" stroke="#e9dce2" stroke-width="1.2" />
+                            <path d="M-5 -83 Q0 -72 5 -83" stroke="#bfb8bc" stroke-width="1.2" fill="none" />
+                            <circle cx="0" cy="-71" r="2" fill="#e6e0e4" />
+                            <g id="girl-arm" class="pivot-top">
+                                <rect x="-6" y="-79" width="9.5" height="34" rx="4.75" fill="#fffaf7" stroke="#e9dce2" stroke-width="1" />
+                                <circle cx="-1" cy="-44" r="4.2" fill="#fde5d8" />
+                            </g>
+                            <g id="girl-head" transform="translate(0, -104)">
+                                <circle cx="0" cy="0" r="19.5" fill="#fde5d8" />
+                                <ellipse cx="-8.5" cy="5" rx="4" ry="2.2" fill="#ff9eb8" opacity="0.7" />
+                                <circle cx="-8.5" cy="-1" r="2.3" fill="#3a4c5e" />
+                                <path d="M-13 7.5 Q-9 11 -5 8" stroke="#b9647f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                                <path d="M-21 -3 Q-17 -22 3 -21 Q22 -19 21 6 Q13 -8 1 -9 Q-10 -9 -21 -3 Z" fill="#f7e0a3" />
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Вспышка сердечек и искорок при поцелуе -->
+                    <g id="kiss-sparkles" opacity="0" transform="translate(320, 140)">
+                        <text x="-10" y="0" font-size="22" text-anchor="middle">❤️</text>
+                        <text x="16" y="-12" font-size="18" text-anchor="middle">✨</text>
+                        <text x="-28" y="-16" font-size="16" text-anchor="middle">💖</text>
+                        <text x="0" y="-28" font-size="20" text-anchor="middle">🌟</text>
+                    </g>
+
+                    <!-- Снежинки внутри SVG -->
+                    <g fill="#ffffff" opacity="0.85">
+                        <circle class="svg-flake" cx="90" cy="0" r="2.2" style="animation-duration: 7s; animation-delay: -1s;" />
+                        <circle class="svg-flake" cx="195" cy="0" r="1.8" style="animation-duration: 9s; animation-delay: -4s;" />
+                        <circle class="svg-flake" cx="310" cy="0" r="2.5" style="animation-duration: 8s; animation-delay: -2s;" />
+                        <circle class="svg-flake" cx="420" cy="0" r="2.0" style="animation-duration: 10s; animation-delay: -6s;" />
+                        <circle class="svg-flake" cx="550" cy="0" r="2.4" style="animation-duration: 7.5s; animation-delay: -3s;" />
+                    </g>
+
+                    <!-- Финальная подпись -->
+                    <text
+                        id="svg-final-caption"
+                        x="320"
+                        y="326"
+                        text-anchor="middle"
+                        fill="#b8376c"
+                        font-family="'Marck Script', cursive"
+                        font-size="28"
+                        opacity="0"
+                    >
+                        Я очень сильно люблю тебя, Рин &lt;3
+                    </text>
+                </svg>
+            </div>
+
+            <div class="mt-5">
+                <button
+                    id="play-story-btn"
+                    type="button"
+                    onclick="playStoryAnimation()"
+                    class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-400 via-blush-500 to-gold-400 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:brightness-105 transition-all duration-300 active:scale-95"
+                >
+                    <span id="play-story-text">Запустить анимацию ✨</span>
+                </button>
+            </div>
+
+            <!-- Триптих под анимацией -->
+            <div class="mt-7 pt-5 border-t border-gold-200/70">
+                <p class="text-xs font-bold text-pink-800/70 mb-3 uppercase tracking-wider">
+                    Наша история в картинках
+                </p>
+                <div class="p-2 bg-white/90 rounded-2xl festive-glow overflow-hidden max-w-xl mx-auto">
+                    <img
+                        id="media-triptych"
+                        src="watermarked_img_17149839049095065589.jpg"
+                        alt="Никита и Рина — наша история"
+                        class="w-full h-auto rounded-xl block"
+                        onerror="this.src='https://placehold.co/600x340/ffe4ee/b8376c?text=Никита+и+Рина'"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Кнопка объятий и подпись -->
+        <footer class="text-center pb-8 fade-in-up" style="animation-delay: 0.44s;">
+            <button
+                type="button"
+                onclick="sendHug(event)"
+                class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white/92 hover:bg-gold-100 text-blush-600 border-2 border-gold-300 font-bold text-base sm:text-lg shadow-md hover:shadow-xl transition-all duration-200 active:scale-95"
+            >
+                <span>Обнять через экран 🤗</span>
+            </button>
+            <p id="hug-counter-text" class="mt-3 text-sm font-bold text-pink-800/85 min-h-[22px]"></p>
+            <p class="mt-6 text-xs sm:text-sm font-semibold text-pink-800/70">
+                Сделано с любовью для Рины • Никита • 2026–2027
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           НАСТРОЙКА ИМЁН ФАЙЛОВ (если на GitHub загружены под другими
+           именами, просто поменяй строки ниже — перезаливать фото не нужно)
+           ========================================================= */
+        const MEDIA_FILES = {
+            gif: '1000529612.gif',
+            couplePhoto: '1000528148.jpg',
+            splitAvatar: '1000529635.jpg',
+            triptych: 'watermarked_img_17149839049095065589.jpg'
+        };
+
+        function applyMediaFiles() {
+            const gifEl = document.getElementById('media-gif');
+            const coupleEl = document.getElementById('media-couple-photo');
+            const triptychEl = document.getElementById('media-triptych');
+            const splitEls = document.querySelectorAll('.media-split-avatar');
+
+            if (gifEl) gifEl.src = MEDIA_FILES.gif;
+            if (coupleEl) coupleEl.src = MEDIA_FILES.couplePhoto;
+            if (triptychEl) triptychEl.src = MEDIA_FILES.triptych;
+            splitEls.forEach((img) => { img.src = MEDIA_FILES.splitAvatar; });
+        }
+
+        /* ============================
+           1. МЕРЦАЮЩАЯ ГИРЛЯНДА СВЕРХУ
+           ============================ */
+        function createGarland() {
+            const garland = document.getElementById('garland');
+            const colors = ['warm', 'pink', 'silver'];
+            const count = window.innerWidth < 640 ? 12 : 22;
+
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                garland.appendChild(bulb);
+            }
+        }
+
+        /* ============================
+           2. ФОНОВЫЕ СНЕЖИНКИ И ИСКОРКИ
+           ============================ */
+        function createAmbientSnow() {
+            const container = document.getElementById('ambient-layer');
+            const items = ['❄️', '❅', '✨', '🤍', '⭐'];
+            const count = window.innerWidth < 640 ? 22 : 36;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'snow-item';
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${11 + Math.random() * 15}px`;
+                el.style.animationDuration = `${10 + Math.random() * 14}s`;
+                el.style.animationDelay = `-${Math.random() * 15}s`;
+                el.style.setProperty('--sway', `${(Math.random() - 0.5) * 80}px`);
+                el.style.setProperty('--max-opacity', 0.35 + Math.random() * 0.45);
+
+                container.appendChild(el);
+            }
+        }
+
+        /* ============================
+           3. САЛЮТ ИЗ СЕРДЕЧЕК И ИСКОРОК
+           ============================ */
+        function spawnFestiveBurst(x, y, amount = 28) {
+            const emojis = ['❤️', '💖', '✨', '❄️', '🌟', '🎊', '🌸'];
+            for (let i = 0; i < amount; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 60 + Math.random() * 200;
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                el.style.setProperty('--ty', `${Math.sin(angle) * distance - 40}px`);
+                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 220}deg`);
+                el.style.setProperty('--scale', 0.75 + Math.random() * 0.85);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1400);
+            }
+        }
+
+        /* ============================
+           4. ВИКТОРИНА
+           ============================ */
+        function handleWrongAnswer(button) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.style.opacity = '1';
+
+            button.classList.remove('animate-shake');
+            void button.offsetWidth;
+            button.classList.add('animate-shake');
+        }
+
+        function handleCorrectAnswer(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+            setTimeout(() => spawnFestiveBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 22), 200);
+            setTimeout(() => spawnFestiveBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 22), 350);
+
+            const quizScreen = document.getElementById('quiz-screen');
+            const mainContent = document.getElementById('main-content');
+
+            quizScreen.style.opacity = '0';
+            quizScreen.style.transform = 'scale(0.95) translateY(-10px)';
+
+            setTimeout(() => {
+                quizScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('flex');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 600);
+        }
+
+        /* ============================
+           5. ЖИВЫЕ ТАЙМЕРЫ ОТНОШЕНИЙ
+           ============================ */
+        function fillTimer(prefix, startDate, now) {
+            const diff = Math.max(0, now - startDate);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById(`${prefix}-days`).textContent = days;
+            document.getElementById(`${prefix}-hours`).textContent = String(hours).padStart(2, '0');
+            document.getElementById(`${prefix}-minutes`).textContent = String(minutes).padStart(2, '0');
+            document.getElementById(`${prefix}-seconds`).textContent = String(seconds).padStart(2, '0');
+        }
+
+        function updateTimers() {
+            const now = new Date();
+            fillTimer('meet', new Date('2025-09-21T00:00:00'), now);
+            fillTimer('rel', new Date('2025-10-20T00:00:00'), now);
+        }
+
+        /* ============================
+           6. ПАРНЫЕ АВАТАРКИ
+           ============================ */
+        function toggleAvatarsJoin() {
+            const stage = document.getElementById('avatars-stage');
+            const btnText = document.getElementById('join-avatars-text');
+            const isJoined = stage.classList.toggle('joined');
+
+            if (isJoined) {
+                btnText.textContent = 'Мы всегда вместе ❤️';
+                const rect = stage.getBoundingClientRect();
+                spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+            } else {
+                btnText.textContent = 'Соединить нас ❤️';
+            }
+        }
+
+        /* ============================
+           7. ПИСЬМО-ОТКРЫТКА
+           ============================ */
+        function toggleLetter() {
+            const letter = document.getElementById('letter-content');
+            const btnText = document.getElementById('letter-btn-text');
+            const isOpen = letter.classList.toggle('open');
+
+            btnText.textContent = isOpen ? 'Свернуть письмо' : 'Открыть новогоднее письмо';
+            if (isOpen) {
+                const btn = document.getElementById('toggle-letter-btn').getBoundingClientRect();
+                spawnFestiveBurst(btn.left + btn.width / 2, btn.top + btn.height / 2, 18);
+            }
+        }
+
+        /* ============================
+           8. ПЛАВНАЯ JS-АНИМАЦИЯ «НАША ИСТОРИЯ ❤️»
+           ============================ */
+        let storyRafId = null;
+        let storyBurstDone = false;
+
+        function resetStoryPose() {
+            document.getElementById('boy-character').setAttribute('transform', 'translate(120, 272)');
+            document.getElementById('girl-character').setAttribute('transform', 'translate(520, 274)');
+            document.getElementById('boy-leg-front').setAttribute('transform', 'rotate(0)');
+            document.getElementById('boy-leg-back').setAttribute('transform', 'rotate(0)');
+            document.getElementById('girl-leg-front').setAttribute('transform', 'rotate(0)');
+            document.getElementById('girl-leg-back').setAttribute('transform', 'rotate(0)');
+            document.getElementById('boy-arm').setAttribute('transform', 'rotate(0)');
+            document.getElementById('girl-arm').setAttribute('transform', 'rotate(0)');
+            document.getElementById('boy-torso').setAttribute('transform', 'rotate(0)');
+            document.getElementById('girl-torso').setAttribute('transform', 'rotate(0)');
+            document.getElementById('dust-left').setAttribute('opacity', '0');
+            document.getElementById('dust-right').setAttribute('opacity', '0');
+            document.getElementById('meet-glow').setAttribute('opacity', '0');
+            document.getElementById('kiss-sparkles').setAttribute('opacity', '0');
+            document.getElementById('svg-final-caption').setAttribute('opacity', '0');
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function playStoryAnimation() {
+            if (storyRafId) cancelAnimationFrame(storyRafId);
+            resetStoryPose();
+            storyBurstDone = false;
+
+            const startTime = performance.now();
+            const duration = 4200;
+
+            const boy = document.getElementById('boy-character');
+            const girl = document.getElementById('girl-character');
+            const boyLegF = document.getElementById('boy-leg-front');
+            const boyLegB = document.getElementById('boy-leg-back');
+            const girlLegF = document.getElementById('girl-leg-front');
+            const girlLegB = document.getElementById('girl-leg-back');
+            const boyArm = document.getElementById('boy-arm');
+            const girlArm = document.getElementById('girl-arm');
+            const boyTorso = document.getElementById('boy-torso');
+            const girlTorso = document.getElementById('girl-torso');
+            const dustL = document.getElementById('dust-left');
+            const dustR = document.getElementById('dust-right');
+            const glow = document.getElementById('meet-glow');
+            const sparkles = document.getElementById('kiss-sparkles');
+            const caption = document.getElementById('svg-final-caption');
+
+            document.getElementById('play-story-text').textContent = 'Повторить анимацию ✨';
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                if (progress < 0.55) {
+                    const p = easeOutCubic(progress / 0.55);
+                    const boyX = 120 + (302 - 120) * p;
+                    const girlX = 520 - (520 - 338) * p;
+                    const bounce = Math.abs(Math.sin(elapsed * 0.014)) * 7;
+                    const swing = Math.sin(elapsed * 0.014) * 20;
+
+                    boy.setAttribute('transform', `translate(${boyX.toFixed(1)}, ${(272 - bounce).toFixed(1)})`);
+                    girl.setAttribute('transform', `translate(${girlX.toFixed(1)}, ${(274 - bounce).toFixed(1)})`);
+
+                    boyLegF.setAttribute('transform', `rotate(${swing.toFixed(1)})`);
+                    boyLegB.setAttribute('transform', `rotate(${(-swing).toFixed(1)})`);
+                    girlLegF.setAttribute('transform', `rotate(${(-swing).toFixed(1)})`);
+                    girlLegB.setAttribute('transform', `rotate(${swing.toFixed(1)})`);
+
+                    boyArm.setAttribute('transform', `rotate(${(-32 - swing * 0.4).toFixed(1)})`);
+                    girlArm.setAttribute('transform', `rotate(${(32 + swing * 0.4).toFixed(1)})`);
+
+                    dustL.setAttribute('transform', `translate(${(boyX - 24).toFixed(1)}, 270)`);
+                    dustL.setAttribute('opacity', (1 - p * 0.5).toFixed(2));
+                    dustR.setAttribute('transform', `translate(${(girlX + 24).toFixed(1)}, 272)`);
+                    dustR.setAttribute('opacity', (1 - p * 0.5).toFixed(2));
+                } else if (progress < 0.78) {
+                    const p = (progress - 0.55) / 0.23;
+                    const boyX = 302 + p * 6;
+                    const girlX = 338 - p * 6;
+
+                    boy.setAttribute('transform', `translate(${boyX.toFixed(1)}, 272)`);
+                    girl.setAttribute('transform', `translate(${girlX.toFixed(1)}, 274)`);
+
+                    boyLegF.setAttribute('transform', 'rotate(0)');
+                    boyLegB.setAttribute('transform', 'rotate(0)');
+                    girlLegF.setAttribute('transform', 'rotate(0)');
+                    girlLegB.setAttribute('transform', 'rotate(0)');
+
+                    boyArm.setAttribute('transform', `rotate(${(-62 * p).toFixed(1)})`);
+                    girlArm.setAttribute('transform', `rotate(${(62 * p).toFixed(1)})`);
+                    boyTorso.setAttribute('transform', `rotate(${(4 * p).toFixed(1)}, 0, -45)`);
+                    girlTorso.setAttribute('transform', `rotate(${(-4 * p).toFixed(1)}, 0, -42)`);
+
+                    dustL.setAttribute('opacity', '0');
+                    dustR.setAttribute('opacity', '0');
+                    glow.setAttribute('opacity', (p * 0.6).toFixed(2));
+                } else {
+                    const p = (progress - 0.78) / 0.22;
+                    boy.setAttribute('transform', 'translate(308, 272)');
+                    girl.setAttribute('transform', 'translate(332, 274)');
+
+                    boyTorso.setAttribute('transform', `rotate(${(4 + p * 6).toFixed(1)}, 0, -45)`);
+                    girlTorso.setAttribute('transform', `rotate(${(-4 - p * 6).toFixed(1)}, 0, -42)`);
+                    boyArm.setAttribute('transform', 'rotate(-68)');
+                    girlArm.setAttribute('transform', 'rotate(68)');
+
+                    glow.setAttribute('opacity', (0.6 + p * 0.4).toFixed(2));
+                    sparkles.setAttribute('opacity', p.toFixed(2));
+                    sparkles.setAttribute('transform', `translate(320, ${(142 - p * 12).toFixed(1)}) scale(${(0.8 + p * 0.35).toFixed(2)})`);
+                    caption.setAttribute('opacity', p.toFixed(2));
+
+                    if (!storyBurstDone && p > 0.25) {
+                        storyBurstDone = true;
+                        const svgRect = document.getElementById('story-svg').getBoundingClientRect();
+                        spawnFestiveBurst(svgRect.left + svgRect.width / 2, svgRect.top + svgRect.height * 0.4, 34);
+                    }
+                }
+
+                if (progress < 1) {
+                    storyRafId = requestAnimationFrame(step);
+                }
+            }
+
+            storyRafId = requestAnimationFrame(step);
+        }
+
+        /* ============================
+           9. КНОПКА «ОБНЯТЬ ЧЕРЕЗ ЭКРАН»
+           ============================ */
+        let hugCount = 0;
+        function sendHug(event) {
+            hugCount++;
+            const rect = event.currentTarget.getBoundingClientRect();
+            spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+            const phrases = [
+                `Никита крепко обнимает тебя! (×${hugCount})`,
+                `Самые тёплые зимние объятия для Рины! (×${hugCount})`,
+                `Чмок в щёчку и крепкие обнимашки! (×${hugCount})`
+            ];
+            document.getElementById('hug-counter-text').textContent = phrases[hugCount % phrases.length];
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('load', () => {
+            applyMediaFiles();
+            createGarland();
+            createAmbientSnow();
+            updateTimers();
+            setInterval(updateTimers, 1000);
+        });
+    </script>
+</body>
+</html>
